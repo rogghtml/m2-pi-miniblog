@@ -23,7 +23,19 @@ app.get("/", (req, res) => {
 
 app.get("/movies", (req, res) => {
 
-    res.status(200).json(movies); // Transforma el array a JSON y responde con 200 ok
+    const { genre } = req.query;
+
+    if (!genre) { 
+
+        return res.status(200).json(movies);
+
+    }
+
+    const filtered = movies.filter(
+        (m) => m.genre.toLowerCase() === genre.toLowerCase()
+    );
+
+    res.status(200).json(filtered); // Transforma el array a JSON y responde con 200 ok
 
 });
 
@@ -51,11 +63,4 @@ app.listen(PORT, () => {
 
     console.log(`Servidor escuchando en http://localhost:${PORT}`);
 
-});
-
-
-app.listen(PORT, () => {
-
-    console.log(`Servidor escuchando en http://localhost:${PORT}`);
-
-});
+}); 
